@@ -1,0 +1,294 @@
+from pathlib import Path
+
+html = r"""<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>極座標 練習問題（TeX版・レベル別30問）</title>
+
+  <!-- MathJax (TeX) : use \( \) for inline, \[ \] for display -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(','\\)'], ['$', '$']],
+        displayMath: [['\\[','\\]']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    :root{
+      --fg:#111;
+      --muted:#555;
+      --border:#d9d9d9;
+      --bg:#fff;
+      --accent:#0b57d0;
+    }
+    html,body{
+      background:var(--bg);
+      color:var(--fg);
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      line-height:1.7;
+    }
+    body{margin:0; padding:24px;}
+    .wrap{max-width:940px; margin:0 auto;}
+    header{
+      border:1px solid var(--border);
+      padding:16px 18px;
+      border-radius:10px;
+      margin-bottom:16px;
+    }
+    h1{font-size:20px; margin:0 0 6px;}
+    .meta{color:var(--muted); font-size:13px; margin:0;}
+    .note{margin:10px 0 0; font-size:13px; color:var(--muted);}
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 0;}
+    .btn{
+      appearance:none;
+      border:1px solid var(--border);
+      background:#f7f7f7;
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .btn:hover{border-color:#bdbdbd}
+    .section{
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:16px 18px;
+      margin:14px 0;
+    }
+    h2{font-size:16px; margin:0 0 8px; display:flex; align-items:center; gap:8px;}
+    .tag{
+      display:inline-block;
+      font-size:12px;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted);
+    }
+    ol{margin:8px 0 0 20px; padding:0;}
+    li{margin:10px 0; break-inside:avoid;}
+    .q{margin:0;}
+    .line{
+      display:block;
+      border-bottom:1px dotted #999;
+      height:24px;
+      margin-top:8px;
+      width:100%;
+    }
+    details{margin-top:14px;}
+    summary{cursor:pointer; color:var(--accent); font-weight:800;}
+    .ans{
+      margin-top:10px;
+      border-top:1px dashed var(--border);
+      padding-top:10px;
+    }
+    .ans ol{margin-left:18px;}
+    .ans li{margin:7px 0;}
+    .foot{color:var(--muted); font-size:12px; margin-top:14px;}
+
+    /* MathJax readability */
+    mjx-container[jax="CHTML"]{ font-size: 108%; }
+    mjx-container[display="true"]{ margin: .6em 0 .3em !important; }
+
+    /* print */
+    @media print{
+      body{padding:0;}
+      header,.section{border:0; border-radius:0; padding:0; margin:0 0 12px;}
+      .toolbar{display:none !important;}
+      summary{display:none;}
+      details{open:true;}
+      details > .ans{page-break-inside:avoid;}
+      .tag{border-color:#999;}
+      .line{border-bottom:1px solid #666;}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>極座標 練習問題（TeX版・レベル別30問）</h1>
+    <p class="meta">内容：極座標の表し方／同一点の表現／極座標⇄直交座標</p>
+    <p class="note">
+      変換式：
+      \[
+        x=r\cos\theta,\quad y=r\sin\theta,\quad r=\sqrt{x^2+y^2}.
+      \]
+      ※指示がない限り、偏角は <strong>\(0\le \theta \le 2\pi\)</strong> の範囲で答える。
+    </p>
+    <div class="toolbar">
+      <button class="btn" onclick="window.print()">このページを印刷</button>
+      <button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">解答をすべて開く</button>
+      <button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">解答をすべて閉じる</button>
+    </div>
+  </header>
+
+  <!-- Level 1 -->
+  <section class="section">
+    <h2>レベル1（基本） <span class="tag">基礎の確認</span></h2>
+    <ol>
+      <li><p class="q">点 \(P\) の極座標が \(\,(r,\theta)=(4,\ \pi/2)\,\) のとき、\(P\) を直交座標 \((x,y)\) で表せ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P\) の極座標が \(\,(r,\theta)=(3,\ \pi/3)\,\) のとき、\(P\) を直交座標 \((x,y)\) で表せ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P\) の極座標が \(\,(r,\theta)=(2,\ 7\pi/6)\,\) のとき、\(P\) を直交座標 \((x,y)\) で表せ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P\) の極座標が \(\,(r,\theta)=(6,\ 5\pi/6)\,\) のとき、\(P\) を直交座標 \((x,y)\) で表せ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((0,\ -5)\) の点を、極座標 \((r,\theta)\)（\(0\le\theta\le2\pi\)）で表せ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((4,\ 0)\) の点を、極座標 \((r,\theta)\)（\(0\le\theta\le2\pi\)）で表せ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((-3,\ 0)\) の点を、極座標 \((r,\theta)\)（\(0\le\theta\le2\pi\)）で表せ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((2,\ 2\sqrt3)\) の点を、極座標 \((r,\theta)\)（\(0\le\theta\le2\pi\)）で表せ。</p><span class="line"></span></li>
+      <li><p class="q">\((3,\ \pi/3)\) と同じ点を表す極座標を、\(r&gt;0\) のままで2通り書け。</p><span class="line"></span></li>
+      <li><p class="q">極 \(O\) は \((0,\theta)\) と表せる。なぜ \(\theta\) を変えても同じ点になるか、短く説明せよ。</p><span class="line"></span></li>
+    </ol>
+
+    <details>
+      <summary>解答（レベル1）</summary>
+      <div class="ans">
+        <ol>
+          <li>\(\,(x,y)=(0,4)\,\)</li>
+          <li>\(\,(x,y)=\left(\frac32,\ \frac{3\sqrt3}{2}\right)\,\)</li>
+          <li>\(\,(x,y)=(-\sqrt3,\ -1)\,\)</li>
+          <li>\(\,(x,y)=(-3\sqrt3,\ 3)\,\)</li>
+          <li>\(\,(r,\theta)=(5,\ 3\pi/2)\,\)</li>
+          <li>\(\,(r,\theta)=(4,\ 0)\,\)</li>
+          <li>\(\,(r,\theta)=(3,\ \pi)\,\)</li>
+          <li>\(\,r=\sqrt{2^2+(2\sqrt3)^2}=4,\ \theta=\pi/3\Rightarrow (4,\ \pi/3)\,\)</li>
+          <li>例：\(\,(3,\ \pi/3+2\pi)=(3,\ 7\pi/3),\ (3,\ \pi/3+4\pi)=(3,\ 13\pi/3)\,\)</li>
+          <li>\(r=0\) のとき距離が \(0\) なので方向（角度）に依らず原点になる。</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- Level 2 -->
+  <section class="section">
+    <h2>レベル2（標準） <span class="tag">変換に慣れる</span></h2>
+    <ol>
+      <li><p class="q">点 \(P\) の極座標が \((8,\ \pi/3)\) のとき、直交座標 \((x,y)\) を求めよ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P\) の極座標が \((4\sqrt3,\ 4\pi/3)\) のとき、直交座標 \((x,y)\) を求めよ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P\) の極座標が \((2\sqrt2,\ 7\pi/4)\) のとき、直交座標 \((x,y)\) を求めよ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((-\sqrt3,\ 1)\) の点を、極座標 \((r,\theta)\)（\(0\le\theta\le2\pi\)）で表せ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((-3,\ 3)\) の点を、極座標 \((r,\theta)\)（\(0\le\theta\le2\pi\)）で表せ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((\sqrt6,\ -\sqrt2)\) の点を、極座標 \((r,\theta)\)（\(0\le\theta\le2\pi\)）で表せ。</p><span class="line"></span></li>
+      <li><p class="q">\((5,\ 11\pi/6)\) と同じ点を、\(r\) を負にして（\(0\le\theta\le2\pi\)）で表せ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((2,\ -2\sqrt3)\) のとき、\(r\) と \(\theta\)（\(0\le\theta\le2\pi\)）を求めよ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P\) の極座標が \((4,\theta)\) で、\(x=y\) を満たすとき、\(\theta\)（\(0\le\theta\le2\pi\)）をすべて求めよ。</p><span class="line"></span></li>
+      <li><p class="q">\(x=r\cos\theta,\ y=r\sin\theta\) より、\(x^2+y^2=r^2\) を示せ。</p><span class="line"></span></li>
+    </ol>
+
+    <details>
+      <summary>解答（レベル2）</summary>
+      <div class="ans">
+        <ol>
+          <li>\[
+            (x,y)=(8\cos(\pi/3),\ 8\sin(\pi/3))=(4,\ 4\sqrt3)
+          \]</li>
+          <li>\[
+            (x,y)=(4\sqrt3\cos(4\pi/3),\ 4\sqrt3\sin(4\pi/3))=(-2\sqrt3,\ -6)
+          \]</li>
+          <li>\[
+            (x,y)=(2\sqrt2\cos(7\pi/4),\ 2\sqrt2\sin(7\pi/4))=(2,\ -2)
+          \]</li>
+          <li>\[
+            r=\sqrt{(-\sqrt3)^2+1^2}=2,\ \theta=5\pi/6\ \Rightarrow\ (r,\theta)=(2,\ 5\pi/6)
+          \]</li>
+          <li>\[
+            r=\sqrt{(-3)^2+3^2}=3\sqrt2,\ \theta=3\pi/4\ \Rightarrow\ (3\sqrt2,\ 3\pi/4)
+          \]</li>
+          <li>\[
+            r=\sqrt{(\sqrt6)^2+(-\sqrt2)^2}=2\sqrt2,\ \theta=11\pi/6\ \Rightarrow\ (2\sqrt2,\ 11\pi/6)
+          \]</li>
+          <li>\[
+            (5,\ 11\pi/6)=(-5,\ 11\pi/6+\pi)=(-5,\ 5\pi/6)
+          \]</li>
+          <li>\[
+            r=\sqrt{2^2+(-2\sqrt3)^2}=4,\ \cos\theta=\frac12,\ \sin\theta=-\frac{\sqrt3}{2}
+            \Rightarrow \theta=5\pi/3
+          \]</li>
+          <li>\[
+            x=y\Rightarrow 4\cos\theta=4\sin\theta\Rightarrow \tan\theta=1
+            \Rightarrow \theta=\pi/4,\ 5\pi/4
+          \]</li>
+          <li>\[
+            x^2+y^2=r^2(\cos^2\theta+\sin^2\theta)=r^2
+          \]</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- Level 3 -->
+  <section class="section">
+    <h2>レベル3（発展） <span class="tag">条件処理・応用</span></h2>
+    <ol>
+      <li><p class="q">点 \(P(r,\theta)\) が直線 \(y=\sqrt3\,x\) 上にある。\(0&lt;r\)、\(0\le\theta\le2\pi\) のとき、\(\theta\) をすべて求めよ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P(r,\theta)\) が \(y\) 軸上（\(x=0\)）にある。\(0&lt;r\)、\(0\le\theta\le2\pi\) のとき、\(\theta\) をすべて求めよ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P(4,\theta)\) が第2象限にあるための \(\theta\) の範囲を求めよ（\(0\le\theta\le2\pi\)）。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((-\!a,\ a)\)（\(a&gt;0\)）の点を、極座標 \((r,\theta)\)（\(0\le\theta\le2\pi\)）で \(a\) を用いて表せ。</p><span class="line"></span></li>
+      <li><p class="q">\((3,\ 7\pi/3)\) を、\(0\le\theta\le2\pi\) を満たす同一点の極座標に直せ。</p><span class="line"></span></li>
+      <li><p class="q">\((-\!2,\ \pi/6)\) を、\(r&gt;0\) かつ \(0\le\theta\le2\pi\) を満たす形に直せ。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((x,y)=(t,\ \sqrt3\,t)\)（\(t&gt;0\)）で与えられる点を、極座標で \(t\) を用いて表せ。</p><span class="line"></span></li>
+      <li><p class="q">点 \(A(2,\ 2\sqrt3)\) の極座標 \((r,\theta)\) を求めよ（\(0\le\theta\le2\pi\)）。</p><span class="line"></span></li>
+      <li><p class="q">点 \(P(r,\theta)\) を原点に関して対称移動した点を \(Q\) とする。\(Q\) の極座標を \((r,\theta)\) を用いて表せ（\(0\le\theta\le2\pi\) に直す）。</p><span class="line"></span></li>
+      <li><p class="q">直交座標が \((-\sqrt2,\ -\sqrt2)\) の点の極座標 \((r,\theta)\) を求めよ（\(0\le\theta\le2\pi\)）。</p><span class="line"></span></li>
+    </ol>
+
+    <details>
+      <summary>解答（レベル3）</summary>
+      <div class="ans">
+        <ol>
+          <li>\[
+            rsin\theta=\sqrt3\,(r\cos\theta)\Rightarrow \tan\theta=\sqrt3
+            \Rightarrow \theta=\pi/3,\ 4\pi/3
+          \]</li>
+          <li>\[
+            r\cos\theta=0,\ (r&gt;0)\Rightarrow \cos\theta=0
+            \Rightarrow \theta=\pi/2,\ 3\pi/2
+          \]</li>
+          <li>\[
+            \text{第2象限}\Rightarrow \cos\theta&lt;0,\ \sin\theta&gt;0
+            \Rightarrow \pi/2&lt;\theta&lt;\pi
+          \]</li>
+          <li>\[
+            r=\sqrt{a^2+a^2}=a\sqrt2,\ \tan\theta=\frac{a}{-a}=-1,\ \text{第2象限}\Rightarrow \theta=3\pi/4
+            \Rightarrow (a\sqrt2,\ 3\pi/4)
+          \]</li>
+          <li>\[
+            7\pi/3=2\pi+\pi/3 \Rightarrow (3,\ 7\pi/3)=(3,\ \pi/3)
+          \]</li>
+          <li>\[
+            (-2,\ \pi/6)=(2,\ \pi/6+\pi)=(2,\ 7\pi/6)
+          \]</li>
+          <li>\[
+            r=\sqrt{t^2+(\sqrt3t)^2}=2t,\ \tan\theta=\sqrt3\Rightarrow \theta=\pi/3
+            \Rightarrow (2t,\ \pi/3)
+          \]</li>
+          <li>\[
+            r=\sqrt{2^2+(2\sqrt3)^2}=4,\ \tan\theta=\frac{2\sqrt3}{2}=\sqrt3\Rightarrow \theta=\pi/3
+            \Rightarrow (4,\ \pi/3)
+          \]</li>
+          <li>\[
+            Q=(-x,-y)\Rightarrow \text{偏角は } \theta+\pi.
+            \ \ 0\le\theta\le\pi \text{ なら } (r,\ \theta+\pi),\ \ \pi&lt;\theta\le2\pi \text{ なら } (r,\ \theta-\pi).
+          \]</li>
+          <li>\[
+            r=\sqrt{(\!-\sqrt2)^2+(\!-\sqrt2)^2}=2,\ \tan\theta=1,\ \text{第3象限}\Rightarrow \theta=5\pi/4
+            \Rightarrow (2,\ 5\pi/4)
+          \]</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <p class="foot">印刷のコツ：ブラウザの印刷設定で「余白：標準」がおすすめです。</p>
+</div>
+</body>
+</html>
+"""
+
+out_path = Path("/mnt/data/kyokuzahyo_practice_tex.html")
+out_path.write_text(html, encoding="utf-8")
+str(out_path)
